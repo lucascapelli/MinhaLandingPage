@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -58,7 +58,8 @@
                         <span
                             class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold shadow">React</span>
                         <span
-                            class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold shadow">React Native</span>
+                            class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold shadow">React
+                            Native</span>
                         <span
                             class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold shadow">Node.js</span>
                         <span
@@ -115,37 +116,37 @@
         <section id="portfolio" class="mb-24">
             <h2
                 class="text-4xl md:text-5xl font-extrabold text-center text-blue-900 mb-14 tracking-tight drop-shadow-lg">
-                Portfólio</h2>
+                O que posso fazer pela sua empresa</h2>
             <portfolio-carousel projects='[
-                {
-                    "title": "Sistema de Gestão de Vendas",
-                    "description": "Plataforma completa para controle de vendas, estoque e relatórios. Integração com múltiplos canais de venda e automação de processos.",
-                    "image": "imgs/projeto1.jpg",
-                    "technologies": ["Django", "React", "MySQL", "REST API"],
-                    "link": "https://github.com/lucascapelli"
-                },
-                {
-                    "title": "Automação de Atendimento",
-                    "description": "Bot inteligente para atendimento automático via WhatsApp e email. Redução de 70% no tempo de resposta com IA.",
-                    "image": "imgs/projeto2.jpg",
-                    "technologies": ["Python", "Node.js", "WhatsApp API", "NLP"],
-                    "link": "https://github.com/lucascapelli"
-                },
-                {
-                    "title": "Dashboard Analítico",
-                    "description": "Dashboard em tempo real com gráficos interativos e exportação de dados. Visualização de KPIs e métricas importantes.",
-                    "image": "imgs/projeto3.jpg",
-                    "technologies": ["React", "D3.js", "Node.js", "PostgreSQL"],
-                    "link": "https://github.com/lucascapelli"
-                },
-                {
-                    "title": "App Mobile - Deliveries",
-                    "description": "Aplicativo mobile nativo para rastreamento de entregas em tempo real com notificações push e integração com GPS.",
-                    "image": "imgs/projeto4.jpg",
-                    "technologies": ["React Native", "Firebase", "Google Maps API"],
-                    "link": "https://github.com/lucascapelli"
-                }
-            ]'></portfolio-carousel>
+        {
+            "title": "Sistemas Web com Painel Administrativo",
+            "description": "Desenvolvimento de sistemas web completos com painel de gerenciamento, banco de dados e deploy em servidor dedicado. Integrações com ferramentas externas de marketing e CRM.",
+            "image": "imgs/arte sistema web com painel (2).jpg",
+            "technologies": ["Flask", "Django", "MySQL", "VPS"],
+            "link": "https://github.com/lucascapelli"
+        },
+        {
+            "title": "Automação de Processos e Dados",
+            "description": "Automatizo processos repetitivos e migrações de dados entre plataformas, com validação e tratamento de inconsistências. Quanto mais manual for hoje, mais rápido entrego o resultado.",
+            "image": "imgs/01_automacao_processos_dados.png",
+            "technologies": ["Python", "REST API", "MySQL"],
+            "link": "https://github.com/lucascapelli"
+        },
+        {
+            "title": "Relatórios e Dashboards Automatizados",
+            "description": "Sistemas que consomem dados, geram gráficos e emitem relatórios prontos para decisão. Transformo dados brutos em informação visual e acessível, sem depender de planilha ou processo manual.",
+            "image": "imgs/03_relatorios_dashboards_automatizados.png",
+            "technologies": ["Python", "React", "PDF", "APIs"],
+            "link": "https://github.com/lucascapelli"
+        },
+        {
+            "title": "Integrações e APIs",
+            "description": "Experiência com integração de APIs externas — mapas, geolocalização, gateways de pagamento, transportadoras e muito mais. Se a ferramenta tem API, dá pra conectar.",
+            "image": "imgs/02_integracoes_apis.png",
+            "technologies": ["REST API", "React Native", "Google Maps", "Node.js"],
+            "link": "https://github.com/lucascapelli"
+        }
+    ]'></portfolio-carousel>
         </section>
 
         <!-- Contact Section -->
@@ -166,44 +167,46 @@
             </div>
 
             <!-- Contact Form (Hidden) -->
-            <div id="contact-form-container" class="contact-panel bg-white/90 rounded-2xl shadow-2xl p-10 md:p-16 mb-24 border border-blue-100">
-                <h2 class="text-4xl font-extrabold text-center text-blue-900 mb-10 tracking-tight">Vamos trabalhar juntos
+            <div id="contact-form-container"
+                class="contact-panel bg-white/90 rounded-2xl shadow-2xl p-10 md:p-16 mb-24 border border-blue-100">
+                <h2 class="text-4xl font-extrabold text-center text-blue-900 mb-10 tracking-tight">Vamos trabalhar
+                    juntos
                 </h2>
                 <button type="button" id="close-form" class="float-right text-gray-600 hover:text-gray-800 text-2xl">
                     &times;
                 </button>
                 <form class="max-w-2xl mx-auto clear-right">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                    <div>
-                        <label for="name" class="block text-blue-900 font-semibold mb-2">Nome</label>
-                        <input type="text" id="name"
-                            class="w-full px-5 py-3 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-lg bg-blue-50/50"
-                            placeholder="Seu nome">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div>
+                            <label for="name" class="block text-blue-900 font-semibold mb-2">Nome</label>
+                            <input type="text" id="name"
+                                class="w-full px-5 py-3 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-lg bg-blue-50/50"
+                                placeholder="Seu nome">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-blue-900 font-semibold mb-2">E-mail</label>
+                            <input type="email" id="email"
+                                class="w-full px-5 py-3 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-lg bg-blue-50/50"
+                                placeholder="seu@email.com">
+                        </div>
                     </div>
-                    <div>
-                        <label for="email" class="block text-blue-900 font-semibold mb-2">E-mail</label>
-                        <input type="email" id="email"
+                    <div class="mb-8">
+                        <label for="subject" class="block text-blue-900 font-semibold mb-2">Assunto</label>
+                        <input type="text" id="subject"
                             class="w-full px-5 py-3 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-lg bg-blue-50/50"
-                            placeholder="seu@email.com">
+                            placeholder="Sobre o que deseja falar?">
                     </div>
-                </div>
-                <div class="mb-8">
-                    <label for="subject" class="block text-blue-900 font-semibold mb-2">Assunto</label>
-                    <input type="text" id="subject"
-                        class="w-full px-5 py-3 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-lg bg-blue-50/50"
-                        placeholder="Sobre o que deseja falar?">
-                </div>
-                <div class="mb-8">
-                    <label for="message" class="block text-blue-900 font-semibold mb-2">Mensagem</label>
-                    <textarea id="message" rows="5"
-                        class="w-full px-5 py-3 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-lg bg-blue-50/50"
-                        placeholder="Digite sua mensagem..."></textarea>
-                </div>
-                <button type="submit"
-                    class="w-full bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 text-white font-bold py-4 px-8 rounded-lg transition duration-300 shadow-lg text-lg tracking-wide">
-                    Enviar mensagem
-                </button>
-            </form>
+                    <div class="mb-8">
+                        <label for="message" class="block text-blue-900 font-semibold mb-2">Mensagem</label>
+                        <textarea id="message" rows="5"
+                            class="w-full px-5 py-3 border border-blue-200 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-lg bg-blue-50/50"
+                            placeholder="Digite sua mensagem..."></textarea>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-blue-700 to-indigo-700 hover:from-blue-800 hover:to-indigo-800 text-white font-bold py-4 px-8 rounded-lg transition duration-300 shadow-lg text-lg tracking-wide">
+                        Enviar mensagem
+                    </button>
+                </form>
             </div>
         </section>
     </main>
@@ -211,7 +214,9 @@
     <custom-footer></custom-footer>
 
     <!-- WhatsApp Floating Icon -->
-    <a href="https://wa.me/5511949438693?text=Olá%20Lucas!%20Gostaria%20de%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-lg transition duration-300 hover:scale-110 z-50 flex items-center justify-center">
+    <a href="https://wa.me/5511949438693?text=Olá%20Lucas!%20Gostaria%20de%20conversar%20sobre%20um%20projeto."
+        target="_blank" rel="noopener noreferrer"
+        class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-lg transition duration-300 hover:scale-110 z-50 flex items-center justify-center">
         <i data-feather="phone" class="w-6 h-6"></i>
     </a>
 

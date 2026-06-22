@@ -45,11 +45,14 @@ class PortfolioCarousel extends HTMLElement {
                 .project-image {
                     width: 100%;
                     height: 280px;
-                    background: linear-gradient(135deg, #0b1224 0%, #1e3a8a 100%);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    padding: 1.25rem;
+                    overflow: hidden;
+                }
+
+                .project-image img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
                 }
 
                 .project-image.gradient-1 {
@@ -248,25 +251,8 @@ class PortfolioCarousel extends HTMLElement {
                     ${projects.map((project, index) => `
                         <div class="carousel-slide">
                             <div class="project-card">
-                                <div class="project-image gradient-${(index % 4) + 1}">
-                                    <div class="mock-window">
-                                        <div class="mock-header">
-                                            <span class="dot red"></span>
-                                            <span class="dot yellow"></span>
-                                            <span class="dot green"></span>
-                                            <span class="mock-title">${project.title}</span>
-                                        </div>
-                                        <div class="mock-body">
-                                            <div class="bar thick"></div>
-                                            <div class="bar"></div>
-                                            <div class="bars-row">
-                                                <div class="pill"></div>
-                                                <div class="pill"></div>
-                                                <div class="pill"></div>
-                                            </div>
-                                            <div class="bar"></div>
-                                        </div>
-                                    </div>
+                                <div class="project-image">
+                                    <img src="${project.image}" alt="${project.title}">
                                 </div>
                                 <div class="project-content">
                                     <h3 class="project-title">${project.title}</h3>
