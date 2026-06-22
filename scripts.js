@@ -131,76 +131,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const closeFormBtn = document.getElementById('close-form');
     const faleComigoBtnAttempt = contactCta.querySelector('button');
 
+    const PANEL_TRANSITION_MS = 500;
+
     // Listener para o botão "Fale comigo"
     if (faleComigoBtnAttempt) {
         faleComigoBtnAttempt.addEventListener('click', (e) => {
-            e.stopPropagation(); // Evita que o clique suba para o pai
+            e.stopPropagation();
             contactCta.classList.remove('active');
-            contactFormContainer.classList.add('active');
-            
-            // Smooth scroll para o formulário (calcula posição após exibir)
-            requestAnimationFrame(() => {
-                const startPosition = window.scrollY;
-                const targetRect = contactFormContainer.getBoundingClientRect();
-                const targetPosition = targetRect.top + window.scrollY - 80;
-                const distance = targetPosition - startPosition;
-                const duration = 1200;
-                let start = null;
-
-                function easeInOutCubic(t) {
-                    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-                }
-
-                function animateScroll(timestamp) {
-                    if (!start) start = timestamp;
-                    const elapsed = timestamp - start;
-                    const progress = Math.min(elapsed / duration, 1);
-                    const ease = easeInOutCubic(progress);
-                    
-                    window.scrollTo(0, startPosition + distance * ease);
-                    
-                    if (progress < 1) {
-                        requestAnimationFrame(animateScroll);
-                    }
-                }
-
-                requestAnimationFrame(animateScroll);
-            });
+            setTimeout(() => {
+                contactFormContainer.classList.add('active');
+                contactFormContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, PANEL_TRANSITION_MS);
         });
     }
 
     closeFormBtn.addEventListener('click', () => {
         contactFormContainer.classList.remove('active');
-        contactCta.classList.add('active');
-
-        // Smooth scroll de volta para o CTA (melhora fluidez no mobile)
-        requestAnimationFrame(() => {
-            const startPosition = window.scrollY;
-            const targetRect = contactCta.getBoundingClientRect();
-            const targetPosition = targetRect.top + window.scrollY - 80;
-            const distance = targetPosition - startPosition;
-            const duration = 1400; // mais suave
-            let start = null;
-
-            function easeInOutCubic(t) {
-                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-            }
-
-            function animateScroll(timestamp) {
-                if (!start) start = timestamp;
-                const elapsed = timestamp - start;
-                const progress = Math.min(elapsed / duration, 1);
-                const ease = easeInOutCubic(progress);
-                
-                window.scrollTo(0, startPosition + distance * ease);
-                
-                if (progress < 1) {
-                    requestAnimationFrame(animateScroll);
-                }
-            }
-
-            requestAnimationFrame(animateScroll);
-        });
+        setTimeout(() => {
+            contactCta.classList.add('active');
+        }, PANEL_TRANSITION_MS);
     });
 
     // Enviar formulário via WhatsApp

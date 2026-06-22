@@ -73,18 +73,18 @@ body {
 /* Contact CTA/Form transitions */
 .contact-panel {
     opacity: 0;
-    transform: translateY(10px) scale(0.99);
+    transform: translateY(14px) scale(0.98);
     pointer-events: none;
     max-height: 0;
     overflow: hidden;
-    transition: opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease;
+    transition: opacity 0.5s ease, transform 0.5s ease, max-height 0.5s ease;
 }
 
 .contact-panel.active {
     opacity: 1;
     transform: translateY(0) scale(1);
     pointer-events: auto;
-    max-height: 4000px;
+    max-height: 1200px;
 }
 
 /* Section spacing */

@@ -1,4 +1,4 @@
-class PortfolioCarousel extends HTMLElement {
+﻿class PortfolioCarousel extends HTMLElement {
     connectedCallback() {
         const projects = JSON.parse(this.getAttribute('projects') || '[]');
         
@@ -44,14 +44,12 @@ class PortfolioCarousel extends HTMLElement {
 
                 .project-image {
                     width: 100%;
-                    height: 280px;
                     overflow: hidden;
                 }
 
                 .project-image img {
                     width: 100%;
-                    height: 100%;
-                    object-fit: cover;
+                    height: auto;
                     display: block;
                 }
 
@@ -243,6 +241,27 @@ class PortfolioCarousel extends HTMLElement {
                         padding: 1.5rem;
                     }
 
+                }
+                @media (min-width: 769px) {
+                    .project-card {
+                        flex-direction: row;
+                        min-height: 400px;
+                    }
+
+                    .project-image {
+                        width: 55%;
+                        flex-shrink: 0;
+                    }
+
+                    .project-image img {
+                        height: 100%;
+                        object-fit: cover;
+                    }
+
+                    .project-content {
+                        width: 45%;
+                        justify-content: center;
+                    }
                 }
             </style>
 
