@@ -1,10 +1,11 @@
-# Imagens
+# Imagens (exceto as da pasta imgs/ do projeto)
 *.jpg
 *.jpeg
 *.gif
 *.webp
 *.svg
 *.ico
+!imgs/**
 
 # Diretórios de imagens
 /images/
