@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mockup 02 — Automação de processos e dados (migração do WordPress)</title>
+<link rel="stylesheet" href="base.css">
+<style>
+    .main { flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .top h1 { font-size: 15px; font-weight: 700; color: var(--gray-900); }
+    .top p { font-size: 10px; color: var(--gray-500); margin-top: 3px; }
+
+    /* Antes -> depois */
+    .flow { display: grid; grid-template-columns: 1fr 26px 1fr; align-items: center; }
+    .box { padding: 9px 11px; border-radius: 9px; }
+    .box .k { font-size: 8.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .box .t { font-size: 11.5px; font-weight: 700; margin-top: 3px; }
+    .box .d { font-size: 9px; margin-top: 2px; }
+    .before { background: var(--gray-100); border: 1px dashed var(--gray-300); color: var(--gray-600); }
+    .before .t { color: var(--gray-700); }
+    .after { background: var(--blue-50); border: 1px solid var(--blue-200); color: var(--blue-800); }
+    .after .t { color: var(--blue-900); }
+    .arrow { display: flex; justify-content: center; color: var(--blue-600); font-size: 15px; }
+
+    /* Resultado da importação */
+    .res { padding: 4px 12px; }
+    .res .row { display: grid; grid-template-columns: 18px 1fr auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--gray-100); }
+    .res .row:first-child { border-top: 0; }
+    .ck { width: 16px; height: 16px; border-radius: 50%; background: var(--green-100); color: var(--green-700); display: flex; align-items: center; justify-content: center; font-size: 10px; }
+    .ck .i { stroke-width: 3; }
+    .res .n { font-size: 11px; font-weight: 600; color: var(--gray-800); }
+    .res .n small { display: block; font-size: 9px; font-weight: 400; color: var(--gray-500); margin-top: 1px; }
+    .res .q { font-size: 12px; font-weight: 700; color: var(--blue-900); text-align: right; }
+
+    .foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+    .foot p { font-size: 9.5px; color: var(--gray-500); }
+    .foot p b { color: var(--green-700); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="browser">
+    <div class="chrome">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="url">
+            <svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            sistema.studiocamelia.com.br/importacao
+        </div>
+    </div>
+    <div class="page">
+        <section class="main">
+            <div class="top">
+                <div>
+                    <h1>Migração de dados concluída</h1>
+                    <p>Studio Camélia · Salão de beleza</p>
+                </div>
+                <span class="badge ok">
+                    <svg class="i" viewBox="0 0 24 24" style="stroke-width:3"><polyline points="20 6 9 17 4 12"/></svg>
+                    100% importado
+                </span>
+            </div>
+
+            <div class="flow">
+                <div class="box before">
+                    <div class="k">Antes</div>
+                    <div class="t">Site em WordPress</div>
+                    <div class="d">14 plugins · planilhas à parte</div>
+                </div>
+                <div class="arrow"><svg class="i" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+                <div class="box after">
+                    <div class="k">Agora</div>
+                    <div class="t">Sistema próprio</div>
+                    <div class="d">Site, agenda e clientes juntos</div>
+                </div>
+            </div>
+
+            <div class="card res">
+                <div class="row">
+                    <div class="ck"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="n">Clientes<small>17 e-mails e telefones corrigidos</small></div>
+                    <div class="q num">1.248</div>
+                </div>
+                <div class="row">
+                    <div class="ck"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="n">Histórico de agendamentos<small>41 duplicados removidos</small></div>
+                    <div class="q num">3.912</div>
+                </div>
+                <div class="row">
+                    <div class="ck"><svg class="i" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="n">Serviços e preços<small>Valores conferidos com a tabela atual</small></div>
+                    <div class="q num">34</div>
+                </div>
+            </div>
+
+            <div class="foot">
+                <p><b>Nenhum registro perdido</b> · conferido em 26/11 às 09:42</p>
+                <span class="btn">Abrir o novo painel</span>
+            </div>
+        </section>
+    </div>
+</div>
+</body>
+</html>

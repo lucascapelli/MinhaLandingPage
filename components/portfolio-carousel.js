@@ -13,6 +13,14 @@
                     position: relative;
                     overflow: hidden;
                     border-radius: 1.5rem;
+                    cursor: grab;
+                }
+
+                .carousel-container.is-dragging,
+                .carousel-container.is-dragging * {
+                    cursor: grabbing;
+                    -webkit-user-select: none;
+                    user-select: none;
                 }
                 
                 .carousel-wrapper {
@@ -30,7 +38,9 @@
                     background: white;
                     border-radius: 1.25rem;
                     overflow: hidden;
-                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                    box-shadow:
+                        0 10px 30px rgba(0, 0, 0, 0.08),
+                        0 0 40px rgba(59, 130, 246, 0.12);
                     height: 100%;
                     display: flex;
                     flex-direction: column;
@@ -39,7 +49,10 @@
 
                 .project-card:hover {
                     transform: translateY(-10px);
-                    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+                    box-shadow:
+                        0 20px 50px rgba(59, 130, 246, 0.3),
+                        0 0 80px rgba(59, 130, 246, 0.18),
+                        0 0 120px rgba(59, 130, 246, 0.08);
                 }
 
                 .project-image {
@@ -271,7 +284,7 @@
                         <div class="carousel-slide">
                             <div class="project-card">
                                 <div class="project-image">
-                                    <img src="${project.image}" alt="${project.title}">
+                                    <img src="${project.image}" alt="${project.alt || project.title}" draggable="false">
                                 </div>
                                 <div class="project-content">
                                     <h3 class="project-title">${project.title}</h3>
@@ -305,46 +318,58 @@
         const wrapper = this.querySelector('.carousel-wrapper');
         const dots = this.querySelectorAll('.carousel-dot');
         const container = this.querySelector('.carousel-container');
+        const root = document.documentElement;
 
-        const updateCarousel = () => {
-            const slideWidth = container.clientWidth;
-            currentTranslate = -currentIndex * slideWidth;
-            prevTranslate = currentTranslate;
-            wrapper.style.transition = 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
-            wrapper.style.transform = `translateX(${currentTranslate}px)`;
+        const DRAG_THRESHOLD = 8; // px que o mouse precisa andar para virar arraste
+        const AUTOPLAY_MS = 6000;
+
+        // Estado do arraste
+        const drag = {
+            active: false,        // botão pressionado / dedo na tela
+            moved: false,         // passou do DRAG_THRESHOLD
+            startX: 0,
+            startTranslate: 0,
+            suppressClick: false, // bloqueia o clique que vem depois de um arraste
+        };
+        let isHovered = false;
+
+        const slideOffset = () => -currentIndex * container.clientWidth;
+
+        const updateCarousel = (animate = true) => {
+            wrapper.style.transition = animate ? 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)' : 'none';
+            wrapper.style.transform = `translateX(${slideOffset()}px)`;
             dots.forEach((dot, index) => {
                 dot.classList.toggle('active', index === currentIndex);
             });
         };
 
+        // Autoplay: pausa com o mouse em cima e durante o arraste
+        const stopAutoplay = () => {
+            if (autoplayInterval) clearInterval(autoplayInterval);
+            autoplayInterval = null;
+        };
+
+        const startAutoplay = () => {
+            stopAutoplay();
+            if (isHovered || drag.active) return;
+            autoplayInterval = setInterval(nextSlide, AUTOPLAY_MS);
+        };
+
         const nextSlide = () => {
             currentIndex = (currentIndex + 1) % projects.length;
             updateCarousel();
-            resetAutoplay();
+            startAutoplay();
         };
 
         const prevSlide = () => {
             currentIndex = (currentIndex - 1 + projects.length) % projects.length;
             updateCarousel();
-            resetAutoplay();
+            startAutoplay();
         };
 
         const goToSlide = (index) => {
             currentIndex = index;
             updateCarousel();
-            resetAutoplay();
-        };
-
-        const startAutoplay = () => {
-            autoplayInterval = setInterval(nextSlide, 6000);
-        };
-
-        const stopAutoplay = () => {
-            if (autoplayInterval) clearInterval(autoplayInterval);
-        };
-
-        const resetAutoplay = () => {
-            stopAutoplay();
             startAutoplay();
         };
 
@@ -355,35 +380,50 @@
         });
 
         // Swipe / drag support
-        let isDragging = false;
-        let startX = 0;
-        let currentTranslate = 0;
-        let prevTranslate = 0;
-
-        const setSliderPosition = () => {
-            wrapper.style.transform = `translateX(${currentTranslate}px)`;
+        const setDraggingUI = (on) => {
+            container.classList.toggle('is-dragging', on);
+            root.classList.toggle('carousel-grabbing', on); // lido pelo cursor personalizado
         };
 
-        const pointerDown = (clientX) => {
-            isDragging = true;
-            startX = clientX;
-            prevTranslate = -currentIndex * container.clientWidth;
-            currentTranslate = prevTranslate;
-            stopAutoplay();
-            wrapper.style.transition = 'none';
+        const dragStart = (clientX) => {
+            drag.active = true;
+            drag.moved = false;
+            drag.startX = clientX;
+            drag.startTranslate = slideOffset();
         };
 
-        const pointerMove = (clientX) => {
-            if (!isDragging) return;
-            const delta = clientX - startX;
-            currentTranslate = prevTranslate + delta;
-            setSliderPosition();
+        const dragMove = (clientX) => {
+            if (!drag.active) return;
+            const delta = clientX - drag.startX;
+
+            if (!drag.moved) {
+                if (Math.abs(delta) < DRAG_THRESHOLD) return;
+                drag.moved = true;
+                stopAutoplay();
+                wrapper.style.transition = 'none';
+                setDraggingUI(true);
+            }
+
+            wrapper.style.transform = `translateX(${drag.startTranslate + delta}px)`;
         };
 
-        const pointerUp = (clientX) => {
-            if (!isDragging) return;
-            isDragging = false;
-            const delta = clientX - startX;
+        const dragEnd = (clientX) => {
+            if (!drag.active) return;
+            drag.active = false;
+
+            if (!drag.moved) {
+                // Foi só um clique: deixa o clique seguir normalmente
+                startAutoplay();
+                return;
+            }
+
+            setDraggingUI(false);
+
+            // O "click" é disparado logo depois do mouseup; bloqueia só esse
+            drag.suppressClick = true;
+            setTimeout(() => { drag.suppressClick = false; }, 0);
+
+            const delta = clientX - drag.startX;
             const threshold = container.clientWidth * 0.15;
 
             if (delta < -threshold) {
@@ -392,21 +432,75 @@
                 prevSlide();
             } else {
                 updateCarousel();
+                startAutoplay();
             }
-
-            resetAutoplay();
         };
 
-        // Mouse events
-        container.addEventListener('mousedown', (e) => pointerDown(e.clientX));
-        container.addEventListener('mousemove', (e) => pointerMove(e.clientX));
-        container.addEventListener('mouseup', (e) => pointerUp(e.clientX));
-        container.addEventListener('mouseleave', () => { if (isDragging) pointerUp(startX); });
+        // Mouse: move/up no window durante o arraste, para não cancelar ao sair do carrossel
+        const onWindowMouseMove = (e) => dragMove(e.clientX);
+        const onWindowMouseUp = (e) => {
+            removeWindowDragListeners();
+            dragEnd(e.clientX);
+        };
+        const onWindowBlur = () => {
+            // Ex.: Alt+Tab no meio do arraste -> o mouseup nunca chega
+            removeWindowDragListeners();
+            if (!drag.active) return;
+            drag.active = false;
+            if (drag.moved) setDraggingUI(false);
+            updateCarousel();
+            startAutoplay();
+        };
+        const removeWindowDragListeners = () => {
+            window.removeEventListener('mousemove', onWindowMouseMove);
+            window.removeEventListener('mouseup', onWindowMouseUp);
+            window.removeEventListener('blur', onWindowBlur);
+        };
+
+        container.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) return;
+            e.preventDefault(); // evita seleção de texto e o arrastar nativo de imagem/link
+            dragStart(e.clientX);
+            window.addEventListener('mousemove', onWindowMouseMove);
+            window.addEventListener('mouseup', onWindowMouseUp);
+            window.addEventListener('blur', onWindowBlur);
+        });
+
+        // Bloqueia o clique ("Ver projeto", bolinhas) que vem logo após um arraste
+        this.addEventListener('click', (e) => {
+            if (!drag.suppressClick) return;
+            drag.suppressClick = false;
+            e.preventDefault();
+            e.stopPropagation();
+        }, true);
 
         // Touch events
-        container.addEventListener('touchstart', (e) => pointerDown(e.touches[0].clientX), { passive: true });
-        container.addEventListener('touchmove', (e) => pointerMove(e.touches[0].clientX), { passive: true });
-        container.addEventListener('touchend', (e) => pointerUp(e.changedTouches[0].clientX));
+        container.addEventListener('touchstart', (e) => dragStart(e.touches[0].clientX), { passive: true });
+        container.addEventListener('touchmove', (e) => dragMove(e.touches[0].clientX), { passive: true });
+        container.addEventListener('touchend', (e) => dragEnd(e.changedTouches[0].clientX));
+        container.addEventListener('touchcancel', () => dragEnd(drag.startX));
+
+        // Pausa o autoplay com o mouse em cima. Usa pointerType para ignorar toques
+        // (o toque dispararia mouseenter sem mouseleave e travaria o autoplay)
+        this.addEventListener('pointerenter', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            isHovered = true;
+            stopAutoplay();
+        });
+        this.addEventListener('pointerleave', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            isHovered = false;
+            startAutoplay();
+        });
+
+        // Resize: reposiciona o slide atual sem animação
+        let resizeFrame = null;
+        window.addEventListener('resize', () => {
+            cancelAnimationFrame(resizeFrame);
+            resizeFrame = requestAnimationFrame(() => {
+                if (!drag.active) updateCarousel(false);
+            });
+        });
 
         startAutoplay();
     }

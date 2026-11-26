@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mockup 04 — Integrações e APIs</title>
+<link rel="stylesheet" href="base.css">
+<style>
+    .main { flex: 1; padding: 15px 18px; display: grid; grid-template-columns: 1fr 172px; gap: 14px; }
+    .left { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .top h1 { font-size: 15px; font-weight: 700; color: var(--gray-900); display: flex; align-items: center; gap: 7px; }
+    .top p { font-size: 9.5px; color: var(--gray-500); margin-top: 3px; }
+
+    .order { padding: 8px 11px; font-size: 10px; color: var(--gray-700); }
+    .order .it { display: flex; justify-content: space-between; padding: 2px 0; }
+    .order .tot { display: flex; justify-content: space-between; border-top: 1px solid var(--gray-100); margin-top: 4px; padding-top: 5px; font-weight: 700; color: var(--gray-900); font-size: 11px; }
+
+    .feed h2 { font-size: 10.5px; font-weight: 700; color: var(--gray-900); margin-bottom: 6px; }
+    .ev { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 4px 0; }
+    .ico { width: 22px; height: 22px; border-radius: 6px; background: var(--blue-50); color: var(--blue-700); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+    .ev .t { font-size: 10.5px; font-weight: 600; color: var(--gray-800); }
+    .ev .t small { display: block; font-size: 8.5px; font-weight: 400; color: var(--gray-500); margin-top: 1px; }
+    .ev .h { font-size: 9px; color: var(--gray-400); }
+
+    /* Mapa ilustrado (flat, sem serviço real) */
+    .map { position: relative; border-radius: 10px; overflow: hidden; background: #eef2f7; border: 1px solid var(--gray-200); }
+    .map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .eta { position: absolute; left: 10px; right: 10px; bottom: 10px; background: #fff; border-radius: 8px; padding: 8px 10px; box-shadow: 0 4px 14px rgba(30,58,138,.12); }
+    .eta .a { font-size: 8.5px; color: var(--gray-500); }
+    .eta .b { font-size: 13px; font-weight: 700; color: var(--blue-900); margin-top: 2px; }
+    .eta .c { font-size: 9px; color: var(--gray-600); margin-top: 1px; }
+</style>
+</head>
+<body>
+<div class="browser">
+    <div class="chrome">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="url">
+            <svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            pedidos.emporiosantarita.com.br/pedido/1043
+        </div>
+    </div>
+    <div class="page">
+        <section class="main">
+            <div class="left">
+                <div class="top">
+                    <h1>Pedido #1043 <span class="badge info">Saiu para entrega</span></h1>
+                    <p>Empório Santa Rita · delivery</p>
+                </div>
+
+                <div class="card order">
+                    <div class="it"><span>2× Pão de fermentação natural</span><span class="num">R$ 36,00</span></div>
+                    <div class="it"><span>1× Queijo minas frescal 500 g</span><span class="num">R$ 27,90</span></div>
+                    <div class="it"><span>Entrega (2,8 km)</span><span class="num">R$ 9,90</span></div>
+                    <div class="tot"><span>Total</span><span class="num">R$ 73,80</span></div>
+                </div>
+
+                <div class="feed">
+                    <h2>Feito automaticamente</h2>
+                    <div class="ev">
+                        <div class="ico"><svg class="i" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+                        <div class="t">Pagamento Pix confirmado<small>retorno do banco em 3 segundos</small></div>
+                        <div class="h">10:02</div>
+                    </div>
+                    <div class="ev">
+                        <div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                        <div class="t">Nota fiscal emitida<small>enviada ao cliente por e-mail</small></div>
+                        <div class="h">10:02</div>
+                    </div>
+                    <div class="ev">
+                        <div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+                        <div class="t">Cliente avisado<small>“Seu pedido saiu para entrega”</small></div>
+                        <div class="h">10:15</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map">
+                <svg viewBox="0 0 172 276" preserveAspectRatio="xMidYMid slice">
+                    <!-- quarteirões -->
+                    <g fill="#e2e8f0">
+                        <rect x="8" y="10" width="54" height="44" rx="4"/>
+                        <rect x="76" y="10" width="88" height="44" rx="4"/>
+                        <rect x="8" y="68" width="54" height="62" rx="4"/>
+                        <rect x="76" y="68" width="40" height="62" rx="4"/>
+                        <rect x="130" y="68" width="34" height="62" rx="4"/>
+                        <rect x="8" y="144" width="108" height="50" rx="4"/>
+                        <rect x="130" y="144" width="34" height="50" rx="4"/>
+                        <rect x="8" y="208" width="54" height="60" rx="4"/>
+                        <rect x="76" y="208" width="88" height="60" rx="4"/>
+                    </g>
+                    <rect x="130" y="144" width="34" height="50" rx="4" fill="#dcfce7"/>
+                    <!-- rota -->
+                    <path d="M 35 61 L 69 61 L 69 137 L 123 137 L 123 192" fill="none" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- origem -->
+                    <circle cx="35" cy="61" r="6" fill="#fff" stroke="#1d4ed8" stroke-width="3"/>
+                    <!-- destino -->
+                    <g transform="translate(123 192)">
+                        <path d="M0 0 C -9 -11 -10 -14 -10 -18 A 10 10 0 1 1 10 -18 C 10 -14 9 -11 0 0 Z" fill="#1e3a8a"/>
+                        <circle cx="0" cy="-18" r="3.6" fill="#fff"/>
+                    </g>
+                </svg>
+                <div class="eta">
+                    <div class="a">Entregador a caminho</div>
+                    <div class="b">chega em 14 min</div>
+                    <div class="c">Rota e frete pelo mapa</div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+</body>
+</html>

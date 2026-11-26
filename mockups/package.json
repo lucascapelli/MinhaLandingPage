@@ -1,0 +1,13 @@
+{
+  "name": "carrossel-mockups",
+  "private": true,
+  "type": "module",
+  "description": "Mockups HTML/CSS das imagens do carrossel 'O que posso fazer pela sua empresa'.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.58.0",
+    "sharp": "^0.34.0"
+  }
+}

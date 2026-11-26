@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Mockup 03 — Relatórios e dashboards automatizados</title>
+<link rel="stylesheet" href="base.css">
+<style>
+    .main { flex: 1; padding: 15px 18px; display: flex; flex-direction: column; gap: 11px; background: var(--gray-50); }
+    .top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .top h1 { font-size: 15px; font-weight: 700; color: var(--gray-900); }
+    .top p { font-size: 9.5px; color: var(--gray-500); margin-top: 3px; display: flex; align-items: center; gap: 4px; }
+    .top p .i { color: var(--green-600); font-size: 10px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi { padding: 9px 11px; }
+    .kpi .lbl { font-size: 9px; color: var(--gray-500); font-weight: 500; }
+    .kpi .val { font-size: 17px; font-weight: 700; color: var(--blue-900); margin: 3px 0 2px; white-space: nowrap; }
+    .kpi .sub { font-size: 8.5px; color: var(--gray-500); }
+    .kpi .sub b { color: var(--green-700); font-weight: 600; }
+
+    .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; flex: 1; min-height: 0; }
+    .panel { padding: 10px 12px; display: flex; flex-direction: column; }
+    .panel h2 { font-size: 10.5px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+
+    /* Gráfico de barras: série única, uma cor, último mês em destaque */
+    .chart { flex: 1; display: flex; align-items: flex-end; gap: 9px; padding: 0 2px; border-bottom: 1px solid var(--gray-200); }
+    .col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+    .bar { width: 100%; max-width: 22px; background: var(--blue-200); border-radius: 4px 4px 0 0; }
+    .col.now .bar { background: var(--blue-700); }
+    .col .v { font-size: 9px; font-weight: 700; color: var(--blue-900); margin-bottom: 3px; white-space: nowrap; }
+    .months { display: flex; gap: 9px; padding: 4px 2px 0; }
+    .months span { flex: 1; text-align: center; font-size: 8.5px; color: var(--gray-500); }
+    .months span.now { color: var(--gray-900); font-weight: 600; }
+
+    .list .row { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-top: 1px solid var(--gray-100); font-size: 10px; color: var(--gray-700); }
+    .list .row:first-of-type { border-top: 0; }
+    .list .row b { font-size: 11px; color: var(--blue-900); }
+</style>
+</head>
+<body>
+<div class="browser">
+    <div class="chrome">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="url">
+            <svg class="i" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            gestao.autocenterprado.com.br/relatorios
+        </div>
+    </div>
+    <div class="page">
+        <section class="main">
+            <div class="top">
+                <div>
+                    <h1>Relatório de outubro/2026</h1>
+                    <p>
+                        <svg class="i" viewBox="0 0 24 24" style="stroke-width:3"><polyline points="20 6 9 17 4 12"/></svg>
+                        Gerado automaticamente em 01/11 às 07:00 e enviado por e-mail
+                    </p>
+                </div>
+                <span class="btn ghost">
+                    <svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Baixar PDF
+                </span>
+            </div>
+
+            <div class="kpis">
+                <div class="card kpi">
+                    <div class="lbl">Faturamento</div>
+                    <div class="val num">R$ 42.300</div>
+                    <div class="sub"><b>+8%</b> sobre setembro</div>
+                </div>
+                <div class="card kpi">
+                    <div class="lbl">Ordens de serviço</div>
+                    <div class="val num">118</div>
+                    <div class="sub">5 a mais que setembro</div>
+                </div>
+                <div class="card kpi">
+                    <div class="lbl">Ticket médio</div>
+                    <div class="val num">R$ 358</div>
+                    <div class="sub">por ordem de serviço</div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="card panel">
+                    <h2>Faturamento dos últimos 6 meses</h2>
+                    <!-- valores em mil reais: mai 34,1 · jun 36,8 · jul 35,2 · ago 38,9 · set 39,2 · out 42,3 -->
+                    <div class="chart">
+                        <div class="col"><div class="bar" style="height:72%"></div></div>
+                        <div class="col"><div class="bar" style="height:78%"></div></div>
+                        <div class="col"><div class="bar" style="height:74%"></div></div>
+                        <div class="col"><div class="bar" style="height:82%"></div></div>
+                        <div class="col"><div class="bar" style="height:83%"></div></div>
+                        <div class="col now"><div class="v num">42,3 mil</div><div class="bar" style="height:89%"></div></div>
+                    </div>
+                    <div class="months">
+                        <span>mai</span><span>jun</span><span>jul</span><span>ago</span><span>set</span><span class="now">out</span>
+                    </div>
+                </div>
+                <div class="card panel list">
+                    <h2>Serviços mais feitos</h2>
+                    <div class="row">Troca de óleo <b class="num">41</b></div>
+                    <div class="row">Freios <b class="num">26</b></div>
+                    <div class="row">Alinhamento <b class="num">22</b></div>
+                    <div class="row">Suspensão <b class="num">14</b></div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+</body>
+</html>

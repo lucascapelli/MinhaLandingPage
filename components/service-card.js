@@ -9,9 +9,16 @@ class ServiceCard extends HTMLElement {
             <style>
                 .card {
                     transition: transform 0.3s ease, box-shadow 0.3s ease;
+                    box-shadow:
+                        0 4px 20px rgba(59, 130, 246, 0.15),
+                        0 0 40px rgba(59, 130, 246, 0.08);
                 }
                 .card:hover {
                     transform: translateY(-5px);
+                    box-shadow:
+                        0 8px 30px rgba(59, 130, 246, 0.35),
+                        0 0 60px rgba(59, 130, 246, 0.2),
+                        0 20px 40px rgba(0, 0, 0, 0.06);
                 }
                 .icon-container {
                     transition: background-color 0.3s ease;
